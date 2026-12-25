@@ -1,7 +1,0 @@
-{
-  "name": "zakupy",
-  "version": "1.0.0",
-  "description": "Zakupy na polskim rynku: wybór sprzętu na podstawie pomiarów i znanych wad oraz porównanie ofert z ceną z dostawą i linkiem w każdym wierszu (Allegro przez Apify, sklepy).",
-  "author": { "name": "mirdion-cmd" },
-  "license": "MIT"
-}

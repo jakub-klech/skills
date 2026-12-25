@@ -1,0 +1,138 @@
+{
+ "description": "Synthetic cases from generate_cases.py. 'expected': check -> allowed statuses. Add your own failures as further cases; paths are relative to --root.",
+ "cases": [
+  {
+   "id": "R01",
+   "what": "20 mm cube without defects",
+   "files": [
+    "cube.stl"
+   ],
+   "args": [
+    "--layer",
+    "0.2",
+    "--nozzle",
+    "0.4",
+    "--line",
+    "0.42"
+   ],
+   "expected": {
+    "K01": [
+     "PASS"
+    ],
+    "K02": [
+     "PASS"
+    ],
+    "K05": [
+     "PASS"
+    ],
+    "K08": [
+     "PASS"
+    ],
+    "K10": [
+     "PASS"
+    ]
+   }
+  },
+  {
+   "id": "R02",
+   "what": "40 mm bridge, too long",
+   "files": [
+    "bridge_40.stl"
+   ],
+   "args": [
+    "--layer",
+    "0.2",
+    "--nozzle",
+    "0.4",
+    "--line",
+    "0.42"
+   ],
+   "expected": {
+    "K05": [
+     "FAIL"
+    ]
+   }
+  },
+  {
+   "id": "R03",
+   "what": "10 mm bridge, acceptable",
+   "files": [
+    "bridge_10.stl"
+   ],
+   "args": [
+    "--layer",
+    "0.2",
+    "--nozzle",
+    "0.4",
+    "--line",
+    "0.42"
+   ],
+   "expected": {
+    "K05": [
+     "PASS"
+    ]
+   }
+  },
+  {
+   "id": "R04",
+   "what": "8 mm unsupported cantilever",
+   "files": [
+    "cantilever_8.stl"
+   ],
+   "args": [
+    "--layer",
+    "0.2",
+    "--nozzle",
+    "0.4",
+    "--line",
+    "0.42"
+   ],
+   "expected": {
+    "K05": [
+     "FAIL"
+    ]
+   }
+  },
+  {
+   "id": "R05",
+   "what": "1.1 mm plate with a 0.2 layer",
+   "files": [
+    "plate_1_1.stl"
+   ],
+   "args": [
+    "--layer",
+    "0.2",
+    "--nozzle",
+    "0.4",
+    "--line",
+    "0.42"
+   ],
+   "expected": {
+    "K08": [
+     "WARN"
+    ]
+   }
+  },
+  {
+   "id": "R06",
+   "what": "tall thin wall",
+   "files": [
+    "tall_wall.stl"
+   ],
+   "args": [
+    "--layer",
+    "0.2",
+    "--nozzle",
+    "0.4",
+    "--line",
+    "0.42"
+   ],
+   "expected": {
+    "K10": [
+     "WARN"
+    ]
+   }
+  }
+ ],
+ "not_reproduced": []
+}

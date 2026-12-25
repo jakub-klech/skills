@@ -1,7 +1,0 @@
-{
-  "name": "druk-3d",
-  "version": "1.0.0",
-  "description": "Druk 3D na Bambu Lab: projektowanie części z bramką drukowalności, przygotowanie wydruku, ocena, kalibracja, magazyn filamentów i kolejka w bazie D1, katalog patentów, weryfikator świeżym okiem.",
-  "author": { "name": "mirdion-cmd" },
-  "license": "MIT"
-}

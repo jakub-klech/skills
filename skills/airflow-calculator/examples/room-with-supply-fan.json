@@ -1,0 +1,22 @@
+{
+  "_description": "FORMAT EXAMPLE, fictional numbers. A room with a supply fan, exhaust through a grille and the gap under the door, a 400 W PC.",
+  "air": {"T_C": 22},
+  "nodes": {
+    "room": {"power_W": 400}
+  },
+  "connections": [
+    {"name": "supply", "from": "outside", "to": "room", "elements": [
+      {"type": "inlet", "name": "duct inlet", "d_mm": 125},
+      {"type": "duct", "name": "pipe 125", "d_mm": 125, "L_m": 2, "roughness_mm": 0.007},
+      {"type": "bend", "name": "bend 90", "d_mm": 125, "angle_deg": 90, "R_over_D": 1.0},
+      {"type": "fan", "name": "fan 120", "curve": [[0, 30], [60, 18], [120, 0]], "source": "EXAMPLE, not a datasheet"},
+      {"type": "grille", "name": "supply grille", "a_mm": 200, "b_mm": 100, "free_area": 0.6}
+    ]},
+    {"name": "door", "from": "room", "to": "outside", "elements": [
+      {"type": "opening", "name": "gap under the door", "a_mm": 780, "b_mm": 8, "Cd": 0.61}
+    ]},
+    {"name": "exhaust grille", "from": "room", "to": "outside", "elements": [
+      {"type": "grille", "name": "wall grille", "a_mm": 150, "b_mm": 150, "free_area": 0.5, "edge": "rounded"}
+    ]}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "shopping-pl",
+  "version": "2.0.0",
+  "description": "Shopping in Poland: product selection based on measurements and known flaws, and offer comparison with the delivered price and a link in every row (Allegro through Apify, online shops).",
+  "author": { "name": "mirdion-cmd" },
+  "license": "MIT"
+}
