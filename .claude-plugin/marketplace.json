@@ -1,7 +1,7 @@
 {
   "name": "claude-skills",
   "owner": {
-    "name": "mirdion-cmd"
+    "name": "Jakub Klech"
   },
   "description": "Claude skills and plugins: 3D printing, shopping in Poland, PC diagnostics, Home Assistant, furniture cut lists, airflow.",
   "plugins": [
