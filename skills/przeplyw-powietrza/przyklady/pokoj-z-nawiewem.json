@@ -1,0 +1,22 @@
+{
+  "_opis": "PRZYKLAD formatu, liczby fikcyjne. Pokoj z nawiewem wentylatorem, wywiewem przez kratke i szczeline pod drzwiami, PC 400 W.",
+  "powietrze": {"T_C": 22},
+  "wezly": {
+    "pokoj": {"moc_W": 400}
+  },
+  "polaczenia": [
+    {"nazwa": "nawiew", "z": "otoczenie", "do": "pokoj", "elementy": [
+      {"typ": "wlot", "nazwa": "wlot kanalu", "d_mm": 125},
+      {"typ": "kanal", "nazwa": "rura 125", "d_mm": 125, "L_m": 2, "chropowatosc_mm": 0.007},
+      {"typ": "kolano", "nazwa": "kolano 90", "d_mm": 125, "kat_deg": 90, "R_do_D": 1.0},
+      {"typ": "wentylator", "nazwa": "wentylator 120", "krzywa": [[0, 30], [60, 18], [120, 0]], "zrodlo": "PRZYKLAD, nie karta"},
+      {"typ": "kratka", "nazwa": "kratka nawiewna", "a_mm": 200, "b_mm": 100, "wolne_pole": 0.6}
+    ]},
+    {"nazwa": "drzwi", "z": "pokoj", "do": "otoczenie", "elementy": [
+      {"typ": "otwor", "nazwa": "szczelina pod drzwiami", "a_mm": 780, "b_mm": 8, "Cd": 0.61}
+    ]},
+    {"nazwa": "kratka wywiewna", "z": "pokoj", "do": "otoczenie", "elementy": [
+      {"typ": "kratka", "nazwa": "kratka w scianie", "a_mm": 150, "b_mm": 150, "wolne_pole": 0.5, "krawedz": "zaokraglona"}
+    ]}
+  ]
+}
