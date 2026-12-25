@@ -18,10 +18,10 @@ Skille działają bez agenta.
 ## Instalacja (Claude Code)
 
 ```
-/plugin install druk-3d --marketplace mirdion-cmd/claude-skille
+/plugin install druk-3d --marketplace mirdion-cmd/claude-skills
 ```
 
-Starsza wersja: `/plugin marketplace add mirdion-cmd/claude-skille`, potem `/plugin install druk-3d@claude-skille`.
+Starsza wersja: `/plugin marketplace add mirdion-cmd/claude-skills`, potem `/plugin install druk-3d@claude-skills`.
 
 ## Wymagania
 

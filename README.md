@@ -1,4 +1,4 @@
-# claude-skille
+# claude-skills
 
 Skille i pluginy do Claude po polsku: druk 3D, zakupy na polskim rynku, tuning i diagnostyka PC, Home Assistant, formatki meblowe, przepływ powietrza i kilka innych. Powstały w codziennym użyciu, tu są w wersji uogólnionej, bez prywatnych danych i baz.
 
@@ -52,14 +52,14 @@ Do usług z tabeli Claude łączy się przez konektory (serwery MCP), które wł
 **Claude Code**
 
 ```
-/plugin marketplace add mirdion-cmd/claude-skille
-/plugin install druk-3d@claude-skille
-/plugin install przeplyw-powietrza@claude-skille
+/plugin marketplace add mirdion-cmd/claude-skills
+/plugin install druk-3d@claude-skills
+/plugin install przeplyw-powietrza@claude-skills
 ```
 
 **claude.ai i aplikacja Claude**
 
-- Całe repo: Customize, Plugins, Add, Add marketplace, Add from a repository, `mirdion-cmd/claude-skille`. Potem dodaj wybrane pozycje.
+- Całe repo: Customize, Plugins, Add, Add marketplace, Add from a repository, `mirdion-cmd/claude-skills`. Potem dodaj wybrane pozycje.
 - Jeden skill: spakuj jego folder do ZIP (folder w środku archiwum, nazwa taka jak nazwa skilla) i wgraj go przez Plugins, Add, Upload plugin, a w starszym układzie przez Customize, Skills.
 
 Układ menu się zmienia, aktualny opis: [skille](https://support.claude.com/en/articles/12512180-use-skills-in-claude), [pluginy](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). Agent `druk3d-weryfikator` działa w Claude Code i Cowork, w zwykłym czacie nie.
@@ -86,4 +86,4 @@ Układ menu się zmienia, aktualny opis: [skille](https://support.claude.com/en/
 
 Claude skills and plugins written in Polish, generalized from daily use. Two plugins: `druk-3d` (3D printing workflow with a printability checker and a Cloudflare D1 inventory) and `zakupy` (product selection and price comparison for the Polish market). Fifteen standalone skills cover PC log analysis, benchmarking, Home Assistant changes, furniture panel cut lists, airflow calculations, repair guides, offer scanning, virtual try-on and skill or prompt authoring.
 
-Install in Claude Code with `/plugin marketplace add mirdion-cmd/claude-skille`, then `/plugin install <name>@claude-skille`. Depending on the skill you may need a Cloudflare, Apify or fal.ai account; see the requirement columns above. Apify and fal.ai usage is paid. The instructions are in Polish, so Claude will tend to answer in Polish. MIT license.
+Install in Claude Code with `/plugin marketplace add mirdion-cmd/claude-skills`, then `/plugin install <name>@claude-skills`. Depending on the skill you may need a Cloudflare, Apify or fal.ai account; see the requirement columns above. Apify and fal.ai usage is paid. The instructions are in Polish, so Claude will tend to answer in Polish. MIT license.

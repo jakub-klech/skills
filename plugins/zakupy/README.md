@@ -10,10 +10,10 @@ Dwa skille, które dzielą zakupy na wybór i cenę.
 ## Instalacja (Claude Code)
 
 ```
-/plugin install zakupy --marketplace mirdion-cmd/claude-skille
+/plugin install zakupy --marketplace mirdion-cmd/claude-skills
 ```
 
-Starsza wersja: `/plugin marketplace add mirdion-cmd/claude-skille`, potem `/plugin install zakupy@claude-skille`.
+Starsza wersja: `/plugin marketplace add mirdion-cmd/claude-skills`, potem `/plugin install zakupy@claude-skills`.
 
 ## Wymagania
 
