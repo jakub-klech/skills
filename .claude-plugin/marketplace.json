@@ -3,49 +3,29 @@
   "owner": {
     "name": "mirdion-cmd"
   },
-  "description": "Skille i pluginy do Claude po polsku: druk 3D, zakupy, PC, Home Assistant, meble, przepływ powietrza.",
+  "description": "Claude skills and plugins: 3D printing, shopping in Poland, PC diagnostics, Home Assistant, furniture cut lists, airflow.",
   "plugins": [
     {
-      "name": "druk-3d",
-      "source": "./plugins/druk-3d",
-      "version": "1.0.0",
-      "description": "Druk 3D na Bambu Lab: projektowanie części z bramką drukowalności, przygotowanie wydruku, ocena, kalibracja, magazyn filamentów i kolejka w bazie D1, katalog patentów, weryfikator świeżym okiem."
+      "name": "3d-printing",
+      "source": "./plugins/3d-printing",
+      "version": "2.0.0",
+      "description": "3D printing on Bambu Lab: part design with a printability gate, print preparation, review, calibration, filament inventory and queue in a D1 database, a tricks catalog, and a fresh-eyes verifier."
     },
     {
-      "name": "zakupy",
-      "source": "./plugins/zakupy",
-      "version": "1.0.0",
-      "description": "Zakupy na polskim rynku: wybór sprzętu na podstawie pomiarów i znanych wad oraz porównanie ofert z ceną z dostawą i linkiem w każdym wierszu (Allegro przez Apify, sklepy)."
+      "name": "shopping-pl",
+      "source": "./plugins/shopping-pl",
+      "version": "2.0.0",
+      "description": "Shopping in Poland: product selection based on measurements and known flaws, and offer comparison with the delivered price and a link in every row (Allegro through Apify, online shops)."
     },
     {
-      "name": "analiza-logow-pc",
-      "source": "./skills/analiza-logow-pc",
+      "name": "airflow-calculator",
+      "source": "./skills/airflow-calculator",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Analiza logów HWiNFO (CSV), CoreCycler i Event Log Windows przy diagnozowaniu stabilności, OC i wysypek komputera z Windows. Użyj przy każdym pytaniu o crash, zwis, boost, temperatury albo wynik testu stabilności."
-    },
-    {
-      "name": "baza-wiedzy-d1",
-      "source": "./skills/baza-wiedzy-d1",
-      "strict": false,
-      "skills": [
-        "./"
-      ],
-      "version": "1.0.0",
-      "description": "Wspólna baza wiedzy projektów w Cloudflare D1 (kb): zapis i wyszukiwanie notatek (FTS5), dzienniki, stan projektów czytany przez inne projekty. Użyj, gdy trzeba zapisać lub znaleźć wiedzę w bazie, odczytać albo zaktualizować stan projektu albo założyć tę bazę."
-    },
-    {
-      "name": "benchmark-cyberpunk",
-      "source": "./skills/benchmark-cyberpunk",
-      "strict": false,
-      "skills": [
-        "./"
-      ],
-      "version": "1.0.0",
-      "description": "Cyberpunk 2077 jako przyrząd pomiarowy przy tuningu PC: protokół serii, odczyt summary.json, próg wykrywalności, porównanie parami, sufity (VSync, limiter), walidacja serii. Użyj przy porównywaniu ustawień CPU, RAM albo GPU wbudowanym benchmarkiem gry."
+      "version": "2.0.0",
+      "description": "Airflow calculations: how many m3/h pass through an opening, the gap under a door, a window, grille, pipe, box or PC case; fan operating point, room pressure balance, case overpressure, m3/h needed for W and dT. Furniture geometry and panel cut sheets: furniture-cut-list."
     },
     {
       "name": "chess-board-sim",
@@ -54,118 +34,138 @@
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Buduj interaktywną szachownicę krok po kroku (artefakt HTML) dla wariantu, debiutu, pułapki albo fragmentu partii. Użyj, gdy trzeba pokazać sekwencję ruchów i kolejność bić, a nie statyczny diagram."
+      "version": "2.0.0",
+      "description": "Build an interactive step-by-step chessboard (HTML artifact) for a line, an opening, a trap or a fragment of a game. Use when you need to show a sequence of moves and the order of captures, not a static diagram."
     },
     {
-      "name": "formatki-meblowe",
-      "source": "./skills/formatki-meblowe",
+      "name": "cyberpunk-benchmark",
+      "source": "./skills/cyberpunk-benchmark",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Projekt prostych mebli i zabudów z płyty (skrzynki, szuflady, przegrody, kanały) i karta formatek dla stolarza: wymiary gotowe, okleiny, otwory, rysunki, PDF, test 3D w FreeCAD, lista zakupów."
+      "version": "2.0.0",
+      "description": "Cyberpunk 2077 as a measuring instrument for PC tuning: run protocol, reading summary.json, detection threshold, pairwise comparison, ceilings (VSync, limiter), run validation. Use when comparing CPU, RAM or GPU settings with the game's built-in benchmark."
     },
     {
-      "name": "identyfikacja-sprzetu",
-      "source": "./skills/identyfikacja-sprzetu",
+      "name": "d1-knowledge-base",
+      "source": "./skills/d1-knowledge-base",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Gdy użytkownik pyta o filtry, części, akcesoria, serwis albo zakup do sprzętu, który ma, a nie podał dokładnego modelu: ustal model sam z jego danych (inwentarz, poczta, Home Assistant), zanim zapytasz."
+      "version": "2.0.0",
+      "description": "Shared knowledge base for your Claude projects in Cloudflare D1 (kb): save and search notes (FTS5), journals, project state read by other projects. Use to store or find knowledge in the database, read or update project state, or set the database up."
     },
     {
-      "name": "instrukcja-projektu",
-      "source": "./skills/instrukcja-projektu",
+      "name": "deal-scanner-pl",
+      "source": "./skills/deal-scanner-pl",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Instrukcja projektu w Claude (custom instructions, CLAUDE.md): „dopisz do instrukcji”, „zaktualizuj instrukcję”, „sprawdź, czy w instrukcji jest X”, zmiana jednej linii, nowa instrukcja albo ocena istniejącej. Układ, kontrola ubytków, oddanie."
+      "version": "2.0.0",
+      "description": "Design and deploy a recurring scan of offers (the Polish marketplaces Allegro, Ceneo and OLX through Apify, a D1 database, alerts) for any product category, with actor pitfalls and cost control. Not for job offers."
     },
     {
-      "name": "ocena-pomyslu-na-produkt",
-      "source": "./skills/ocena-pomyslu-na-produkt",
+      "name": "equipment-identification",
+      "source": "./skills/equipment-identification",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Szybka ocena pojedynczego pomysłu użytkownika na produkt lub dodatkowy przychód (aplikacja, aktor, wtyczka, SaaS): kryteria, konkurencja w miejscu sprzedaży, pytania zabójcze, werdykt z testem."
+      "version": "2.0.0",
+      "description": "When the user asks about filters, parts, accessories, service or a purchase for equipment they own without giving the exact model: work out the model from their own data (inventory, email, Home Assistant) before asking."
     },
     {
-      "name": "poradnik-naprawczy",
-      "source": "./skills/poradnik-naprawczy",
+      "name": "furniture-cut-list",
+      "source": "./skills/furniture-cut-list",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Instrukcja krok po kroku przy konkretnym urządzeniu: naprawa, serwis, wymiana części, montaż, podłączenie ORAZ instalacja i konfiguracja systemu/oprogramowania na sprzęcie (BIOS, HAOS, Proxmox, firmware, router). Auto, PC, UPS, AGD, dom. Wczytaj PRZED researchem, także przy włączonym Research. Nie dla zmian konfiguracji działającego Home Assistanta (skill zmiany-ha)."
+      "version": "2.0.0",
+      "description": "Design simple furniture and built-ins from board (boxes, drawers, dividers, air ducts) and a panel cut sheet for a carpenter: finished sizes, edge banding, holes, drawings, PDF, 3D test in FreeCAD, shopping list."
     },
     {
-      "name": "przeplyw-powietrza",
-      "source": "./skills/przeplyw-powietrza",
+      "name": "home-assistant-changes",
+      "source": "./skills/home-assistant-changes",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Obliczenia przepływu powietrza: ile m3/h przejdzie przez otwór, szczelinę pod drzwiami, okno, kratkę, rurę, skrzynię, obudowę PC; punkt pracy wentylatora, bilans ciśnień pomieszczeń, nadciśnienie obudowy, ile m3/h na W i dT. Geometria mebla i karta formatek: formatki-meblowe."
+      "version": "2.0.0",
+      "description": "Change the configuration of a running Home Assistant (automations, helpers, scripts, integrations, a new device in an existing pattern): read state, back up, keep a log, edit through the API in a browser tab, test, roll back."
     },
     {
-      "name": "skaner-ofert",
-      "source": "./skills/skaner-ofert",
+      "name": "pc-log-analysis",
+      "source": "./skills/pc-log-analysis",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Projektowanie i wdrażanie cyklicznego skanu ofert (Allegro, Ceneo, OLX przez Apify, baza D1, alerty) dla dowolnej kategorii produktu, z pułapkami aktorów i kosztów. Nie dotyczy ofert pracy."
+      "version": "2.0.0",
+      "description": "Analyze HWiNFO (CSV), CoreCycler and Windows Event Log data when diagnosing stability, overclocking and crashes on a Windows PC. Use for any question about a crash, freeze, boost clock, temperatures or a stability test result."
     },
     {
-      "name": "wirtualna-przymierzalnia",
-      "source": "./skills/wirtualna-przymierzalnia",
+      "name": "product-idea-review",
+      "source": "./skills/product-idea-review",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Wirtualna przymiarka ubrań (VTON przez fal.ai) na zdjęciu osoby z linku do produktu lub zdjęcia ubrania: dobór modelu, przygotowanie zdjęć, parametry, ocena wyniku."
+      "version": "2.0.0",
+      "description": "Quick review of a single product or side income idea (app, actor, plugin, SaaS): criteria, competition where it is sold, killer questions, a verdict with a test."
     },
     {
-      "name": "zadanie-cykliczne",
-      "source": "./skills/zadanie-cykliczne",
+      "name": "project-instructions",
+      "source": "./skills/project-instructions",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Nowe albo zmieniane zadanie cykliczne w Claude (scheduled task, routine), także ocena istniejącego: prompt działający bez nadzoru, najmniejsze uprawnienia, konektory, harmonogram, powiadomienia, test, przełączenie ze starego."
+      "version": "2.0.0",
+      "description": "Project instructions in Claude (custom instructions, CLAUDE.md): \"add this to the instructions\", \"update the instructions\", \"check whether the instructions say X\", a one-line change, new instructions or a review. Layout, loss check, handover."
     },
     {
-      "name": "zmiana-skilla",
-      "source": "./skills/zmiana-skilla",
+      "name": "repair-guide",
+      "source": "./skills/repair-guide",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Nowy albo zmieniany własny skill lub plugin Claude oraz przegląd istniejącego: czy to ma być skill, opis z wyzwalaczami, jedno źródło prawdy, bez wartości na sztywno, zachowanie przy braku narzędzi, kontrola przed oddaniem."
+      "version": "2.0.0",
+      "description": "Step-by-step guide for a specific device: repair, service, part replacement, assembly, wiring AND installing or configuring a system on hardware (BIOS, HAOS, Proxmox, firmware, router). Car, PC, UPS, appliances, home. Load BEFORE research, also when Research is on. Not for configuration changes in a running Home Assistant (home-assistant-changes skill)."
     },
     {
-      "name": "zmiany-ha",
-      "source": "./skills/zmiany-ha",
+      "name": "scheduled-task",
+      "source": "./skills/scheduled-task",
       "strict": false,
       "skills": [
         "./"
       ],
-      "version": "1.0.0",
-      "description": "Zmiana konfiguracji działającego Home Assistanta (automatyzacje, pomocniki, skrypty, integracje, nowe urządzenie w istniejącym wzorcu): odczyt stanu, kopia, dziennik, edycja przez API w karcie przeglądarki, test, wycofanie."
+      "version": "2.0.0",
+      "description": "Create, change or review a scheduled task (routine) in Claude: a prompt that runs unattended, least privilege, connectors, schedule, notifications, testing, switching over from an old task."
+    },
+    {
+      "name": "skill-authoring",
+      "source": "./skills/skill-authoring",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "version": "2.0.0",
+      "description": "Write, change or review your own Claude skill or plugin: should it be a skill at all, a description with triggers, one source of truth, no hardcoded values, behavior when tools are missing, checks before release."
+    },
+    {
+      "name": "virtual-try-on",
+      "source": "./skills/virtual-try-on",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "version": "2.0.0",
+      "description": "Virtual clothing try-on (VTON through fal.ai) on a photo of a person, from a product link or a garment photo: model choice, photo preparation, parameters, judging the result."
     }
   ]
 }

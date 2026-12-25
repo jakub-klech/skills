@@ -1,0 +1,7 @@
+{
+  "name": "3d-printing",
+  "version": "2.0.0",
+  "description": "3D printing on Bambu Lab: part design with a printability gate, print preparation, review, calibration, filament inventory and queue in a D1 database, a tricks catalog, and a fresh-eyes verifier.",
+  "author": { "name": "mirdion-cmd" },
+  "license": "MIT"
+}
