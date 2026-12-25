@@ -10,10 +10,10 @@ Two skills that split shopping into choosing and pricing. They are made for the 
 ## Installation (Claude Code)
 
 ```
-/plugin install shopping-pl --marketplace mirdion-cmd/claude-skills
+/plugin install shopping-pl --marketplace jakub-klech/skills
 ```
 
-Older version: `/plugin marketplace add mirdion-cmd/claude-skills`, then `/plugin install shopping-pl@claude-skills`.
+Older version: `/plugin marketplace add jakub-klech/skills`, then `/plugin install shopping-pl@claude-skills`.
 
 ## Requirements
 
