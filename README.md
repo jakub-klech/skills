@@ -52,14 +52,14 @@ Claude connects to the services in the table through connectors (MCP servers) th
 **Claude Code**
 
 ```
-/plugin marketplace add mirdion-cmd/claude-skills
+/plugin marketplace add jakub-klech/skills
 /plugin install 3d-printing@claude-skills
 /plugin install airflow-calculator@claude-skills
 ```
 
 **claude.ai and the Claude app**
 
-- The whole repository: Customize, Plugins, Add, Add marketplace, Add from a repository, `mirdion-cmd/claude-skills`. Then add the items you want.
+- The whole repository: Customize, Plugins, Add, Add marketplace, Add from a repository, `jakub-klech/skills`. Then add the items you want.
 - One skill: pack its folder into a ZIP (the folder inside the archive, named like the skill) and upload it through Plugins, Add, Upload plugin, or in the older layout through Customize, Skills.
 
 The menu layout changes, for the current description see [skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and [plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). The `print-verifier` agent works in Claude Code and Cowork, not in an ordinary chat.

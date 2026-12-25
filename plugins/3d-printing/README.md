@@ -18,10 +18,10 @@ The skills work without the agent.
 ## Installation (Claude Code)
 
 ```
-/plugin install 3d-printing --marketplace mirdion-cmd/claude-skills
+/plugin install 3d-printing --marketplace jakub-klech/skills
 ```
 
-Older version: `/plugin marketplace add mirdion-cmd/claude-skills`, then `/plugin install 3d-printing@claude-skills`.
+Older version: `/plugin marketplace add jakub-klech/skills`, then `/plugin install 3d-printing@claude-skills`.
 
 ## Requirements
 
