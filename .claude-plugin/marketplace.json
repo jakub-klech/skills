@@ -54,7 +54,7 @@
       "skills": [
         "./"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Shared knowledge base for your Claude projects in Cloudflare D1 (kb): save and search notes (FTS5), journals, project state read by other projects. Use to store or find knowledge in the database, read or update project state, or set the database up."
     },
     {

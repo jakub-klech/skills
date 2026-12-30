@@ -2,7 +2,7 @@
 name: d1-knowledge-base
 description: "Shared knowledge base for your Claude projects in Cloudflare D1 (kb): save and search notes (FTS5), journals, project state read by other projects. Use to store or find knowledge in the database, read or update project state, or set the database up."
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Project knowledge base in Cloudflare D1
@@ -85,11 +85,14 @@ One row per project, a summary for other projects: `phase` (`active`, `dormant`,
    The last parameter is the `version` you read (any number for the first write).
 3. `meta.changes` 0 is a collision: someone wrote after your read. Read again, merge, try once. Second collision: stop and report.
 4. A change that matters to others: `INSERT INTO project_changes (slug, body, affects, weight) VALUES (?, ?, ?, ?)`. `affects` is a comma-separated list of slugs or `*`; weight is `info`, `important` or `contract` (a change that can break something on the other side: a column name, a format, an endpoint).
+5. A request to another project goes in the same table, never only in your own `needs`: `body` starts with `REQUEST: `, `affects` names the recipient's slug, any weight. If it does not fit in 300 characters, put the details in `docs` and give the entry id.
 
 **Read:** `SELECT slug, phase, summary, in_progress, blockers, needs, updated_at FROM project_state WHERE slug = ?`. When you quote another project's state, give its date.
 
-**At the start of a project session:** `contract` changes from the last 14 days addressed to you:
-`SELECT slug, ts, body FROM project_changes WHERE weight = 'contract' AND slug <> ? AND (affects = '*' OR ',' || replace(affects, ' ', '') || ',' LIKE '%,' || ? || ',%') AND ts >= datetime('now','-14 days') ORDER BY ts DESC`
+**At the start of a project session:** `contract` changes from the last 14 days addressed to you, and every open request to you regardless of weight and age (all three parameters are your slug):
+`SELECT c.id, c.slug, c.ts, c.weight, c.body FROM project_changes c WHERE c.slug <> ? AND (c.affects = '*' OR ',' || replace(c.affects, ' ', '') || ',' LIKE '%,' || ? || ',%') AND ((c.weight = 'contract' AND c.ts >= datetime('now','-14 days')) OR (c.body LIKE 'REQUEST:%' AND NOT EXISTS (SELECT 1 FROM project_changes d WHERE d.slug = ? AND d.body LIKE 'DONE #' || c.id || ':%'))) ORDER BY c.ts DESC`
+
+Show open requests to the user; a request is not approval to act on it. Once it is done or the user declines it, close it with your own row in `project_changes`: `body` = `DONE #<request id>: <result>`, `affects` = the slug that asked. Until then it comes back at every session start.
 
 ## When the database does not respond
 
